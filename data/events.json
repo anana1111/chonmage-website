@@ -1,15 +1,15 @@
 {
   "version": 2,
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2126873787803050460",
-  "updatedAt": "2026-11-29T19:27:19+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2127296578251616482",
+  "updatedAt": "2026-11-30T17:01:59+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2126873787803050460",
+    "url": "https://x.com/ChonmageNiigata/status/2127296578251616482",
     "mode": "auto"
   },
-  "open": "13:00",
+  "open": "17:00",
   "status": "open",
   "summary": [
     "本日の開催情報です。",
@@ -17,85 +17,30 @@
   ],
   "ringGame": {
     "enabled": true,
-    "start": "13:00",
+    "start": "17:00",
     "title": "RING GAME",
     "description": "リングゲームもOPENから参加者募集中🔥"
   },
   "events": [
     {
-      "id": "event-1330",
-      "time": "13:30",
-      "type": "free",
-      "title": "フリーロール 🕑",
-      "heroTitle": "FREE ROLL",
-      "theme": "blue",
-      "tags": [
-        "1 DRINK"
-      ],
-      "description": "詳細は公式Xで確認してください。",
-      "facts": [
-        {
-          "label": "ENTRY",
-          "value": "¥0"
-        },
-        {
-          "label": "施設利用料",
-          "value": "500円"
-        }
-      ],
-      "link": {
-        "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2126873787803050460"
-      }
-    },
-    {
-      "id": "deep-1530",
-      "time": "15:30",
-      "type": "tournament",
-      "title": "ふるまちトーナメントdeep 🕠",
-      "heroTitle": "ふるまちトーナメントdeep 🕠",
+      "id": "20-10-1800",
+      "time": "18:00",
+      "type": "event",
+      "title": "レイト20:10",
+      "heroTitle": "レイト20:10",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
       "facts": [
         {
-          "label": "ENTRY",
-          "value": "¥3,500"
-        },
-        {
           "label": "STARTING STACK",
-          "value": "35,000pt"
+          "value": "20,000pt"
         }
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2126873787803050460"
+        "url": "https://x.com/ChonmageNiigata/status/2127296578251616482"
       }
-    },
-    {
-      "id": "event-2000",
-      "time": "20:00",
-      "type": "tournament",
-      "title": "ふるまちトーナメントターボ 🕠",
-      "heroTitle": "ふるまちトーナメントターボ 🕠",
-      "theme": "orange",
-      "tags": [],
-      "description": "詳細は公式Xで確認してください。",
-      "facts": [
-        {
-          "label": "ENTRY",
-          "value": "¥1,500"
-        },
-        {
-          "label": "STARTING STACK",
-          "value": "15,000pt"
-        }
-      ],
-      "link": {
-        "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2126873787803050460"
-      },
-      "isMain": true
     }
   ],
   "close": "23:30"
