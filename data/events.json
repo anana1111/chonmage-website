@@ -2,14 +2,14 @@
   "version": 2,
   "date": "2026-12-07",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2129436323098579311",
-  "updatedAt": "2026-12-07T07:20:48+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2129833286600146948",
+  "updatedAt": "2026-12-07T16:55:43+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2129436323098579311",
+    "url": "https://x.com/ChonmageNiigata/status/2129833286600146948",
     "mode": "auto"
   },
-  "open": "15:30",
+  "open": "17:00",
   "status": "open",
   "summary": [
     "本日の開催情報です。",
@@ -17,69 +17,29 @@
   ],
   "ringGame": {
     "enabled": true,
-    "start": "15:30",
+    "start": "17:00",
     "title": "RING GAME",
-    "description": "🔰 BEGINNER’S RING DAY"
+    "description": "リングゲームもOPENから参加者募集中🔥"
   },
   "events": [
     {
-      "id": "12-13-1530",
-      "time": "15:30",
-      "type": "event",
-      "title": "12/13(日)",
-      "heroTitle": "12/13(日)",
-      "theme": "orange",
-      "tags": [],
-      "description": "詳細は公式Xで確認してください。",
-      "facts": [],
-      "link": {
-        "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2129436323098579311"
-      }
-    },
-    {
-      "id": "12-7-9-1800",
+      "id": "20-10-1800",
       "time": "18:00",
       "type": "event",
-      "title": "12/7(月)・9(水)",
-      "heroTitle": "12/7(月)・9(水)",
+      "title": "レイト20:10",
+      "heroTitle": "レイト20:10",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
-      "facts": [],
+      "facts": [
+        {
+          "label": "STARTING STACK",
+          "value": "20,000pt"
+        }
+      ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2129436323098579311"
-      }
-    },
-    {
-      "id": "12-8-1830",
-      "time": "18:30",
-      "type": "event",
-      "title": "12/8(火) 〜 初心者講習開催！",
-      "heroTitle": "12/8(火) 〜 初心者講習開催！",
-      "theme": "orange",
-      "tags": [],
-      "description": "詳細は公式Xで確認してください。",
-      "facts": [],
-      "link": {
-        "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2129436323098579311"
-      }
-    },
-    {
-      "id": "12-10-1910",
-      "time": "19:10",
-      "type": "event",
-      "title": "12/10(木)",
-      "heroTitle": "12/10(木)",
-      "theme": "orange",
-      "tags": [],
-      "description": "詳細は公式Xで確認してください。",
-      "facts": [],
-      "link": {
-        "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2129436323098579311"
+        "url": "https://x.com/ChonmageNiigata/status/2129833286600146948"
       }
     }
   ],
