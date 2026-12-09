@@ -1,16 +1,20 @@
 /* Christmas 2026 dressing for the home page only. Active through 2026-12-25 (JST); ?xmas=1 / ?xmas=0 or ?now= override.
    Everything is built here, so outside the season the page has no extra DOM, requests or animation.
-   Garland and Santa hat art: generated with Gemini, cut into a branch layer + swinging ornaments (DESIGN.md). */
+   Garland and Santa hat art: generated with Gemini, cut into a branch layer + swinging ornaments (DESIGN.md).
+
+   Layers inside the hero (back to front):
+     photo → snow canvas (depth-layered flakes + a snowdrift that grows where flakes land) → headline/copy
+     → garland (branch + pendulum ornaments) → light canvas (fairy lights on the garland, shooting stars, tap sparkles)
+   One wind value drives the snow, the ornaments and the lights, so gusts move everything together. */
 (function () {
   'use strict';
   var root = document.documentElement;
   if (!root.classList.contains('is-xmas')) return;
-
   var hero = document.querySelector('.hero.hero-v2');
   if (!hero) return;
+
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var BASE = './images/xmas/';
-  // Positions are % of the garland box (from scripts' cut of the Gemini image).
   var ORN = [
     { f: 'orn1', l: 5.6, t: 50, w: 4, p: 50 }, { f: 'orn2', l: 11.7, t: 55, w: 3.75, p: 48 },
     { f: 'orn3', l: 26.2, t: 53.6, w: 4, p: 51.2 }, { f: 'orn4', l: 34.2, t: 45, w: 4, p: 47.5 },
@@ -18,71 +22,54 @@
     { f: 'orn7', l: 71.8, t: 48, w: 3.9, p: 50 }, { f: 'orn8', l: 84.3, t: 48, w: 3.8, p: 38.2 },
     { f: 'orn9', l: 90.3, t: 48, w: 3.9, p: 50 }
   ];
+  var TAU = Math.PI * 2;
+  var rand = function (a, b) { return a + Math.random() * (b - a); };
+  var easeOut = function (x) { return 1 - Math.pow(1 - x, 3); };
 
-  /* ---------- Garland: two mirrored halves on wide screens, one on phones ---------- */
+  /* ================= Garland ================= */
   var wrap = document.createElement('div');
   wrap.className = 'xmas-garlands';
   wrap.setAttribute('aria-hidden', 'true');
-  var bobs = [];
+  var garlands = [], bobs = [];
   for (var g = 0; g < 2; g++) {
     var gar = document.createElement('div');
     gar.className = 'xmas-garland' + (g ? ' xmas-garland--mirror' : '');
     var branch = document.createElement('img');
-    branch.className = 'xmas-branch'; branch.src = BASE + 'garland-branch.webp'; branch.alt = '';
-    branch.decoding = 'async';
+    branch.className = 'xmas-branch'; branch.src = BASE + 'garland-branch.webp'; branch.alt = ''; branch.decoding = 'async';
     gar.appendChild(branch);
-    ORN.forEach(function (o, i) {
+    ORN.forEach(function (o) {
       var im = document.createElement('img');
       im.className = 'xmas-orn'; im.src = BASE + o.f + '.webp'; im.alt = ''; im.decoding = 'async';
       im.style.left = o.l + '%'; im.style.top = o.t + '%'; im.style.width = o.w + '%';
       im.style.transformOrigin = o.p + '% 0';
       gar.appendChild(im);
-      // Each ornament is a damped pendulum with its own length (period) and a little wind.
-      bobs.push({ el: im, a: (Math.random() - .5) * 6, v: 0, k: 0.0016 + Math.random() * 0.0012,
-        phase: Math.random() * 6.28, wind: 1.2 + Math.random() * 1.6, half: g });
+      bobs.push({
+        el: im, half: g, u: (o.l + o.w / 2) / 100,
+        a: 0, v: 0, k: rand(0.0016, 0.0028), phase: rand(0, TAU), sway: rand(1.2, 2.6),
+        y: reduce ? 0 : -70, vy: 0, dropped: reduce, opacity: reduce ? 1 : 0
+      });
     });
-    // Twinkles over the berries
-    for (var s = 0; s < 7; s++) {
-      var tw = document.createElement('i');
-      tw.className = 'xmas-twinkle';
-      tw.style.left = (6 + Math.random() * 88) + '%';
-      tw.style.top = (26 + Math.random() * 22) + '%';
-      tw.style.animationDelay = (-Math.random() * 3).toFixed(2) + 's';
-      tw.style.animationDuration = (1.8 + Math.random() * 1.8).toFixed(2) + 's';
-      gar.appendChild(tw);
-    }
     wrap.appendChild(gar);
+    garlands.push(gar);
   }
   hero.appendChild(wrap);
-  requestAnimationFrame(function () { wrap.classList.add('is-in'); });
+  if (!reduce) garlands.forEach(function (gEl) { gEl.style.clipPath = 'inset(-20% 100% -80% 0)'; });
+  bobs.forEach(function (b) { b.el.style.opacity = b.opacity; });
 
-  /* ---------- Santa hats: on the beginner sticker and on the logo character ---------- */
+  /* ================= Santa hats ================= */
   var sticker = hero.querySelector('.hero-sticker');
   var hat = null;
   if (sticker) {
     hat = document.createElement('img');
     hat.className = 'xmas-hat'; hat.src = BASE + 'santa-hat.webp'; hat.alt = ''; hat.setAttribute('aria-hidden', 'true');
     sticker.parentNode.appendChild(hat);
-  }
-  var logo = document.querySelector('.brand--logo');
-  if (logo) {
-    var lh = document.createElement('img');
-    lh.className = 'xmas-logo-hat'; lh.src = BASE + 'santa-hat.webp'; lh.alt = ''; lh.setAttribute('aria-hidden', 'true');
-    logo.appendChild(lh);
-    var limg = logo.querySelector('img');
-    var placeLogoHat = function () {
-      if (!limg || !limg.offsetWidth) return;
-      // The character's head sits at about 20-30% across the logo art.
-      lh.style.width = (limg.offsetWidth * 0.13) + 'px';
-      lh.style.left = (limg.offsetLeft + limg.offsetWidth * 0.205) + 'px';
-      lh.style.top = (limg.offsetTop - limg.offsetHeight * 0.1) + 'px';
-    };
-    placeLogoHat(); limg && limg.addEventListener('load', placeLogoHat);
-    window.addEventListener('resize', placeLogoHat);
+    sticker.style.cursor = 'pointer';
+    sticker.addEventListener('click', function () {
+      [sticker, hat].forEach(function (el) { el.classList.remove('xmas-hop'); void el.offsetWidth; el.classList.add('xmas-hop'); });
+    });
   }
   function placeHat() {
     if (!hat || !sticker) return;
-    // Follow the sticker wherever the responsive CSS puts it (it is absolutely positioned per breakpoint).
     var w = sticker.offsetWidth;
     if (!w) { hat.style.display = 'none'; return; }
     hat.style.display = '';
@@ -90,120 +77,407 @@
     hat.style.left = (sticker.offsetLeft + w * 0.25) + 'px';
     hat.style.top = (sticker.offsetTop - w * 0.08) + 'px';
   }
-  placeHat();
-  sticker && sticker.addEventListener('load', placeHat);
-  window.addEventListener('resize', placeHat);
-  // The sticker pops in with an animation; re-measure when it settles.
-  setTimeout(placeHat, 1100);
+  var logo = document.querySelector('.brand--logo');
+  var logoHat = null, logoImg = logo && logo.querySelector('img');
+  if (logo) {
+    logoHat = document.createElement('img');
+    logoHat.className = 'xmas-logo-hat'; logoHat.src = BASE + 'santa-hat.webp'; logoHat.alt = ''; logoHat.setAttribute('aria-hidden', 'true');
+    logo.appendChild(logoHat);
+  }
+  function placeLogoHat() {
+    if (!logoHat || !logoImg || !logoImg.offsetWidth) return;
+    logoHat.style.width = (logoImg.offsetWidth * 0.13) + 'px';
+    logoHat.style.left = (logoImg.offsetLeft + logoImg.offsetWidth * 0.205) + 'px';
+    logoHat.style.top = (logoImg.offsetTop - logoImg.offsetHeight * 0.1) + 'px';
+  }
+  function placeHats() { placeHat(); placeLogoHat(); }
+  placeHats();
+  if (sticker) sticker.addEventListener('load', placeHats);
+  if (logoImg) logoImg.addEventListener('load', placeHats);
+  setTimeout(placeHats, 1100);
 
-  if (reduce) return;
+  /* ================= Canvases & sprites ================= */
+  var back = document.createElement('canvas'); back.className = 'xmas-snow';
+  var front = document.createElement('canvas'); front.className = 'xmas-fx';
+  [back, front].forEach(function (c) { c.setAttribute('aria-hidden', 'true'); hero.appendChild(c); });
+  var bx = back.getContext('2d'), fx = front.getContext('2d');
+  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2), small = false;
 
-  /* ---------- Snow + falling card suits ---------- */
-  var cv = document.createElement('canvas');
-  cv.className = 'xmas-snow'; cv.setAttribute('aria-hidden', 'true');
-  hero.appendChild(cv);
-  var ctx = cv.getContext('2d');
-  var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), flakes = [];
-  var SUITS = ['♠', '♥', '♦', '♣'];
+  function sprite(size, draw) {
+    var c = document.createElement('canvas'); c.width = c.height = Math.ceil(size * DPR);
+    var x = c.getContext('2d'); x.scale(DPR, DPR); draw(x, size); return c;
+  }
+  function hexA(h, a) { var n = parseInt(h.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; }
+  // Soft flake: white core and a faint blue-grey rim, so it reads on paper as well as on the photo.
+  var SOFT = sprite(24, function (x, s) {
+    var gr = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,.95)');
+    gr.addColorStop(0.55, 'rgba(160,180,205,.4)'); gr.addColorStop(1, 'rgba(160,180,205,0)');
+    x.fillStyle = gr; x.fillRect(0, 0, s, s);
+  });
+  function crystal(s) {
+    return sprite(s, function (x) {
+      x.translate(s / 2, s / 2); x.lineCap = 'round';
+      var arm = s * 0.42;
+      [['rgba(110,130,160,.6)', 2.6], ['#fff', 1.3]].forEach(function (st) {
+        x.strokeStyle = st[0]; x.lineWidth = st[1];
+        for (var i = 0; i < 6; i++) {
+          x.save(); x.rotate(i * TAU / 6); x.beginPath();
+          x.moveTo(0, 0); x.lineTo(0, -arm);
+          x.moveTo(0, -arm * 0.55); x.lineTo(-arm * 0.22, -arm * 0.76);
+          x.moveTo(0, -arm * 0.55); x.lineTo(arm * 0.22, -arm * 0.76);
+          x.moveTo(0, -arm * 0.3); x.lineTo(-arm * 0.15, -arm * 0.44);
+          x.moveTo(0, -arm * 0.3); x.lineTo(arm * 0.15, -arm * 0.44);
+          x.stroke(); x.restore();
+        }
+      });
+    });
+  }
+  var CRYSTALS = [crystal(18), crystal(24), crystal(32)];
+  var BULB_COLORS = ['#ffe3a0', '#ffc23d', '#ff5547', '#55e095', '#7fbfff'];
+  var GLOWS = BULB_COLORS.map(function (c) {
+    return sprite(44, function (x, s) {
+      var gr = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
+      gr.addColorStop(0, '#fff'); gr.addColorStop(0.1, c); gr.addColorStop(0.38, hexA(c, 0.38)); gr.addColorStop(1, hexA(c, 0));
+      x.fillStyle = gr; x.fillRect(0, 0, s, s);
+    });
+  });
+  var STAR = sprite(32, function (x, s) {
+    x.translate(s / 2, s / 2);
+    var gr = x.createRadialGradient(0, 0, 0, 0, 0, s / 2);
+    gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,232,160,.95)'); gr.addColorStop(1, 'rgba(255,214,110,0)');
+    x.fillStyle = gr; x.beginPath();
+    for (var i = 0; i < 8; i++) { var r = i % 2 ? s * 0.09 : s * 0.5, an = i * Math.PI / 4; x.lineTo(Math.cos(an) * r, Math.sin(an) * r); }
+    x.closePath(); x.fill();
+  });
+
+  // Deeper gold star for tap bursts: it has to read on the light paper background, not only on the photo.
+  var GOLD = sprite(36, function (x, s) {
+    x.translate(s / 2, s / 2);
+    var gr = x.createRadialGradient(0, 0, 0, 0, 0, s / 2);
+    gr.addColorStop(0, '#fff7d6'); gr.addColorStop(0.3, '#ffc23d'); gr.addColorStop(0.75, '#e08a00'); gr.addColorStop(1, 'rgba(224,138,0,0)');
+    x.fillStyle = gr; x.beginPath();
+    for (var i = 0; i < 8; i++) { var r = i % 2 ? s * 0.13 : s * 0.5, an = i * Math.PI / 4 - Math.PI / 2; x.lineTo(Math.cos(an) * r, Math.sin(an) * r); }
+    x.closePath(); x.fill();
+  });
+  var CONFETTI = ['#e85a24', '#273870', '#1f6b45', '#d8352b', '#ffc23d'];
+
+  /* ================= State ================= */
+  var flakes = [], drift = null, DRIFT_STEP = 4, lights = [], sparks = [], stars = [];
+  var wind = 0, gust = 0, gustTarget = 0, nextGust = rand(5, 8);
+  var mx = -9999, my = -9999, pmx = -9999;
+  var prog = reduce ? 1 : 0, t0 = performance.now(), nextStar = rand(3.5, 6);
+
   function mkFlake(initial) {
-    var suit = Math.random() < 0.28;
-    var s = suit ? 9 + Math.random() * 9 : 1.6 + Math.random() * 3.2;
-    var ch = SUITS[(Math.random() * 4) | 0];
+    var r = Math.random(), layer = r < 0.45 ? 0 : r < 0.88 ? 1 : 2; // far, mid, near
     return {
-      x: Math.random() * W, y: initial ? Math.random() * H : -20 - Math.random() * 60,
-      r: s, suit: suit, ch: ch,
-      color: suit ? ((ch === '♥' || ch === '♦') ? 'rgba(216,30,30,' : 'rgba(23,24,22,') : null,
-      alpha: suit ? 0.22 + Math.random() * 0.25 : 0.75 + Math.random() * 0.25,
-      vy: suit ? 0.35 + Math.random() * 0.45 : 0.45 + Math.random() * 0.9,
-      sway: 0.6 + Math.random() * 1.4, ph: Math.random() * 6.28, rot: Math.random() * 6.28,
-      vr: (Math.random() - .5) * 0.02, vx: 0
+      layer: layer, x: rand(-20, W + 20), y: initial ? rand(-H * 0.1, H) : rand(-70, -10),
+      s: layer === 0 ? rand(3, 6) : layer === 1 ? rand(6, 10) : rand(15, 28),
+      vy: layer === 0 ? rand(0.25, 0.5) : layer === 1 ? rand(0.5, 0.95) : rand(0.8, 1.3),
+      ph: rand(0, TAU), sway: rand(0.3, 1.1), rot: rand(0, TAU), vr: rand(-0.012, 0.012), vx: 0,
+      img: layer === 2 ? CRYSTALS[(Math.random() * 3) | 0] : SOFT, alpha: layer === 0 ? rand(0.55, 0.8) : rand(0.85, 1)
     };
   }
-  function resize() {
-    W = hero.clientWidth; H = hero.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var want = Math.round(Math.min(90, Math.max(30, W / 16)));
+  // Shooting stars stay over the storefront photo, where a light streak is visible.
+  function photoBox() {
+    var sl = hero.querySelector('.hero-slides'), hr = hero.getBoundingClientRect();
+    var r = sl ? sl.getBoundingClientRect() : hr;
+    return { x0: r.left - hr.left, x1: r.right - hr.left, y0: r.top - hr.top, w: r.width, h: Math.min(r.height, H) };
+  }
+  function driftBase() {
+    var bar = hero.querySelector('.hero-schedule');
+    if (bar && bar.offsetHeight && getComputedStyle(bar).display !== 'none') return bar.offsetTop;
+    return H;
+  }
+  function layout() {
+    W = hero.clientWidth; H = hero.clientHeight; small = W < 700;
+    [back, front].forEach(function (c) {
+      c.width = Math.round(W * DPR); c.height = Math.round(H * DPR); c.style.width = W + 'px'; c.style.height = H + 'px';
+    });
+    bx.setTransform(DPR, 0, 0, DPR, 0, 0); fx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var want = Math.round(Math.min(150, Math.max(55, W / 9)));
     while (flakes.length < want) flakes.push(mkFlake(true));
     flakes.length = want;
+    var cols = Math.ceil(W / DRIFT_STEP) + 1, old = drift;
+    drift = new Float32Array(cols);
+    for (var i = 0; i < cols; i++) drift[i] = old && i < old.length ? old[i] : 8 + Math.sin(i * 0.21) * 2 + Math.sin(i * 0.057 + 2) * 3.5;
+    buildLights();
+    placeHats();
+    if (reduce) drawLights(0, true);
   }
-  resize();
-  window.addEventListener('resize', function () { resize(); });
 
-  /* ---------- Pointer: brush the ornaments, push the snow ---------- */
-  var mx = -999, my = -999, pmx = -999;
-  hero.addEventListener('pointermove', function (e) {
+  /* Fairy lights: a wire draped in loops along each garland branch, bulbs every ~22–26px. */
+  function buildLights() {
+    lights = [];
+    var hr = hero.getBoundingClientRect();
+    garlands.forEach(function (gEl, gi) {
+      if (getComputedStyle(gEl).display === 'none') return;
+      var r = gEl.getBoundingClientRect();
+      if (!r.width) return;
+      var x0 = r.left - hr.left + r.width * 0.03, x1 = r.left - hr.left + r.width * 0.97;
+      var n = Math.max(12, Math.round((x1 - x0) / (small ? 20 : 25)));
+      var bulbs = [];
+      for (var i = 0; i < n; i++) bulbs.push({ u: (i + 0.5) / n, c: (i * 3 + gi) % BULB_COLORS.length, tw: rand(0, TAU), sp: rand(1.4, 3.2) });
+      lights.push({ gi: gi, x0: x0, x1: x1, top: r.top - hr.top, gh: r.height, loops: small ? 4 : 5, bulbs: bulbs });
+    });
+  }
+  function wireX(L, u) { return L.gi === 0 ? L.x0 + (L.x1 - L.x0) * u : L.x1 - (L.x1 - L.x0) * u; }
+  function wireY(L, u, t) {
+    var f = (u * L.loops) % 1;
+    return L.top + L.gh * 0.35 + Math.sin(f * Math.PI) * L.gh * 0.11 + Math.sin(t * 1.3 + u * 7) * wind * 1.2;
+  }
+  // Light programmes, 7s each: twinkle → chase → breathe → alternate
+  function bulbLevel(b, i, t) {
+    var mode = Math.floor(t / 7) % 4, x;
+    if (mode === 0) x = 0.55 + 0.45 * Math.sin(t * b.sp + b.tw);
+    else if (mode === 1) { x = (Math.sin(i * 0.55 - t * 6) + 1) / 2; x = 0.15 + 0.85 * x * x * x; }
+    else if (mode === 2) x = 0.35 + 0.65 * (Math.sin(t * 2.2) + 1) / 2;
+    else x = ((i + Math.floor(t * 2.5)) % 2) ? 1 : 0.2;
+    return x;
+  }
+
+  /* ================= Input ================= */
+  hero.addEventListener('pointermove', function (ev) {
     var r = hero.getBoundingClientRect();
-    pmx = mx; mx = e.clientX - r.left; my = e.clientY - r.top;
-    var dx = pmx > -900 ? mx - pmx : 0;
+    pmx = mx; mx = ev.clientX - r.left; my = ev.clientY - r.top;
+    var dx = pmx > -9000 ? mx - pmx : 0;
     if (!dx) return;
     for (var i = 0; i < bobs.length; i++) {
       var b = bobs[i], br = b.el.getBoundingClientRect();
-      if (e.clientX > br.left - 18 && e.clientX < br.right + 18 && e.clientY > br.top - 10 && e.clientY < br.bottom + 10) {
-        b.v += Math.max(-1.6, Math.min(1.6, dx * 0.08)) * (b.half ? -1 : 1);
+      if (ev.clientX > br.left - 18 && ev.clientX < br.right + 18 && ev.clientY > br.top - 12 && ev.clientY < br.bottom + 12) {
+        b.v += Math.max(-2, Math.min(2, dx * 0.09)) * (b.half ? -1 : 1);
       }
     }
   }, { passive: true });
-  hero.addEventListener('pointerleave', function () { mx = my = pmx = -999; });
-  // A tap on a phone gives the nearest ornaments a little shake.
-  hero.addEventListener('pointerdown', function (e) {
+  hero.addEventListener('pointerleave', function () { mx = my = pmx = -9999; });
+  hero.addEventListener('pointerdown', function (ev) {
+    if (reduce) return;
+    var r = hero.getBoundingClientRect();
+    burst(ev.clientX - r.left, ev.clientY - r.top);
     bobs.forEach(function (b) {
-      var br = b.el.getBoundingClientRect();
-      var d = Math.abs(e.clientX - (br.left + br.width / 2));
-      if (d < 140 && e.clientY < br.bottom + 120) b.v += (Math.random() < .5 ? -1 : 1) * (1.4 - d / 140);
+      var br = b.el.getBoundingClientRect(), d = Math.abs(ev.clientX - (br.left + br.width / 2));
+      if (d < 170 && ev.clientY < br.bottom + 170) b.v += (Math.random() < .5 ? -1 : 1) * (2 - d / 100);
     });
   }, { passive: true });
+  var lastScroll = window.scrollY;
+  window.addEventListener('scroll', function () {
+    var dy = window.scrollY - lastScroll; lastScroll = window.scrollY;
+    var kick = Math.max(-2.5, Math.min(2.5, dy * 0.04));
+    for (var i = 0; i < bobs.length; i++) bobs[i].v += kick * (i % 2 ? 0.5 : -0.5);
+  }, { passive: true });
 
-  /* ---------- One animation loop, paused when the hero is off screen or the tab is hidden ---------- */
-  var visible = true, last = 0, t0 = performance.now();
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) loop(performance.now()); })
-      .observe(hero);
-  }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) loop(performance.now()); });
-  var running = false;
-  function loop(now) {
-    if (running) return; running = true;
-    requestAnimationFrame(step);
-  }
-  function step(now) {
-    if (!visible || document.hidden) { running = false; return; }
-    var dt = Math.min(48, now - (last || now)); last = now;
-    var t = (now - t0) / 1000, f = dt / 16.7;
-    // Ornaments: spring toward a gentle wind angle, damped.
-    for (var i = 0; i < bobs.length; i++) {
-      var b = bobs[i];
-      var target = Math.sin(t * 0.9 + b.phase) * b.wind;
-      b.v += (target - b.a) * b.k * 16 * f;
-      b.v *= Math.pow(0.965, f);
-      b.a += b.v * f;
-      b.el.style.transform = 'rotate(' + b.a.toFixed(2) + 'deg)';
+  function burst(x, y) {
+    var n = small ? 20 : 28;
+    for (var i = 0; i < n; i++) {
+      var an = rand(0, TAU), sp = rand(1.5, 6.5);
+      sparks.push({ kind: 'gold', x: x, y: y, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp - 2, life: 1, decay: rand(0.012, 0.022), s: rand(14, 26), rot: rand(0, TAU) });
     }
-    // Snow
-    ctx.clearRect(0, 0, W, H);
+    for (var c = 0; c < (small ? 16 : 24); c++) {
+      var a2 = rand(-Math.PI * 0.95, -Math.PI * 0.05), sp2 = rand(3, 8.5);
+      sparks.push({ kind: 'confetti', x: x, y: y, vx: Math.cos(a2) * sp2, vy: Math.sin(a2) * sp2, life: 1, decay: rand(0.006, 0.011),
+        s: rand(5, 8), rot: rand(0, TAU), flip: rand(0, TAU), col: CONFETTI[c % CONFETTI.length] });
+    }
+    for (var k = 0; k < 4; k++) {
+      sparks.push({ kind: 'chip', x: x, y: y, vx: rand(-3.5, 3.5), vy: rand(-8, -4.5), life: 1, decay: 0.008, s: rand(12, 17),
+        rot: rand(0, TAU), flip: rand(0, TAU), col: ['#d8352b', '#1f6b45', '#273870', '#f26b38'][k % 4] });
+    }
+    if (sparks.length > 240) sparks.splice(0, sparks.length - 240);
+  }
+
+  /* ================= Drawing ================= */
+  function drawSnow(f, t) {
+    bx.clearRect(0, 0, W, H);
+    var base = driftBase();
     for (var j = 0; j < flakes.length; j++) {
       var p = flakes[j];
-      p.ph += 0.012 * f;
+      p.ph += 0.013 * f;
       var dxm = p.x - mx, dym = p.y - my, d2 = dxm * dxm + dym * dym;
-      if (d2 < 9000) { var push = (1 - d2 / 9000) * 0.6; p.vx += (dxm > 0 ? push : -push); }
+      if (d2 < 12000) p.vx += (dxm > 0 ? 1 : -1) * (1 - d2 / 12000) * 0.7;
       p.vx *= 0.94;
-      p.x += (Math.sin(p.ph) * p.sway * 0.35 + p.vx) * f;
-      p.y += p.vy * f;
-      p.rot += p.vr * f;
-      if (p.y > H + 20 || p.x < -30 || p.x > W + 30) { flakes[j] = mkFlake(false); continue; }
-      if (p.suit) {
-        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-        ctx.fillStyle = p.color + p.alpha + ')';
-        ctx.font = '700 ' + p.r + 'px "Noto Sans JP", sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(p.ch, 0, 0); ctx.restore();
+      var depth = p.layer === 0 ? 0.5 : p.layer === 1 ? 0.85 : 1.25;
+      p.x += (Math.sin(p.ph) * p.sway * 0.4 + p.vx + wind * depth) * f;
+      p.y += p.vy * f * (1 + Math.abs(gust) * 0.08);
+      p.rot += (p.vr + wind * 0.004) * f;
+      if (p.x < -40) p.x += W + 80; else if (p.x > W + 40) p.x -= W + 80;
+      var ci = Math.max(0, Math.min(drift.length - 1, Math.round(p.x / DRIFT_STEP)));
+      if (p.layer > 0 && p.y >= base - drift[ci]) { settle(ci, p.layer === 2 ? 1.1 : 0.45); flakes[j] = mkFlake(false); continue; }
+      if (p.y > H + 30) { flakes[j] = mkFlake(false); continue; }
+      bx.globalAlpha = p.alpha;
+      if (p.layer === 2) {
+        bx.save(); bx.translate(p.x, p.y); bx.rotate(p.rot); bx.drawImage(p.img, -p.s / 2, -p.s / 2, p.s, p.s); bx.restore();
       } else {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
-        ctx.fillStyle = 'rgba(255,255,255,' + p.alpha + ')'; ctx.fill();
-        ctx.lineWidth = 0.8; ctx.strokeStyle = 'rgba(23,24,22,.13)'; ctx.stroke();
+        var s2 = p.s * 2; bx.drawImage(SOFT, p.x - s2 / 2, p.y - s2 / 2, s2, s2);
       }
     }
+    bx.globalAlpha = 1;
+    drawDrift(base, t);
+  }
+  function settle(ci, amt) {
+    var maxH = small ? 16 : 24;
+    for (var k = -4; k <= 4; k++) {
+      var c = ci + k; if (c < 0 || c >= drift.length) continue;
+      drift[c] = Math.min(maxH, drift[c] + amt * Math.exp(-(k * k) / 6));
+    }
+  }
+  function drawDrift(base, t) {
+    for (var i = 1; i < drift.length - 1; i++) drift[i] = drift[i] * 0.96 + (drift[i - 1] + drift[i + 1]) * 0.02;
+    bx.beginPath(); bx.moveTo(0, base + 2);
+    for (var c = 0; c < drift.length; c++) bx.lineTo(c * DRIFT_STEP, base - drift[c]);
+    bx.lineTo(W, base + 2); bx.closePath();
+    var gr = bx.createLinearGradient(0, base - 26, 0, base);
+    gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#e6ecf4');
+    bx.fillStyle = gr; bx.fill();
+    bx.strokeStyle = 'rgba(110,130,160,.4)'; bx.lineWidth = 1; bx.stroke();
+    for (var s = 0; s < 7; s++) {
+      var gx = (s * 197 + Math.floor(t * 0.7 + s) * 131) % Math.max(1, W);
+      var gi = Math.min(drift.length - 1, Math.round(gx / DRIFT_STEP));
+      var a = Math.sin(t * 3 + s * 1.7);
+      if (a > 0.6 && drift[gi] > 4) { bx.globalAlpha = (a - 0.6) * 2.5; bx.drawImage(STAR, gx - 7, base - drift[gi] - 7, 14, 14); }
+    }
+    bx.globalAlpha = 1;
+  }
+  function drawLights(t, still) {
+    fx.clearRect(0, 0, W, H);
+    var shown = still ? 1 : easeOut(prog);
+    for (var li = 0; li < lights.length; li++) {
+      var L = lights[li];
+      fx.beginPath();
+      for (var k = 0; k <= 90; k++) {
+        var u = k / 90; if (u > shown) break;
+        var x = wireX(L, u), y = wireY(L, u, t);
+        if (k) fx.lineTo(x, y); else fx.moveTo(x, y);
+      }
+      fx.strokeStyle = 'rgba(28,40,30,.6)'; fx.lineWidth = 1.2; fx.stroke();
+      for (var i = 0; i < L.bulbs.length; i++) {
+        var b = L.bulbs[i]; if (b.u > shown) continue;
+        var lv = still ? 0.9 : bulbLevel(b, i + li * 40, t);
+        var gs = (small ? 30 : 44) * (0.5 + lv * 0.7);
+        fx.globalAlpha = 0.15 + lv * 0.85;
+        fx.drawImage(GLOWS[b.c], wireX(L, b.u) - gs / 2, wireY(L, b.u, t) + 5 - gs / 2, gs, gs);
+      }
+      fx.globalAlpha = 1;
+      var bs = small ? 0.85 : 1.1;
+      for (var j = 0; j < L.bulbs.length; j++) {
+        var bb = L.bulbs[j]; if (bb.u > shown) continue;
+        var px = wireX(L, bb.u), py = wireY(L, bb.u, t);
+        var on = still ? 0.9 : bulbLevel(bb, j + li * 40, t);
+        fx.fillStyle = '#26332a'; fx.fillRect(px - 1.6 * bs, py, 3.2 * bs, 3 * bs);
+        fx.beginPath(); fx.ellipse(px, py + 6.4 * bs, 3 * bs, 4.6 * bs, 0, 0, TAU);
+        fx.fillStyle = BULB_COLORS[bb.c]; fx.globalAlpha = 0.55 + on * 0.45; fx.fill();
+        fx.beginPath(); fx.ellipse(px - 0.9 * bs, py + 5 * bs, 0.9 * bs, 1.5 * bs, 0, 0, TAU);
+        fx.fillStyle = 'rgba(255,255,255,' + (0.4 + on * 0.5).toFixed(2) + ')'; fx.fill(); fx.globalAlpha = 1;
+      }
+    }
+  }
+  function drawFx(f, dt) {
+    nextStar -= dt / 1000;
+    if (nextStar <= 0) {
+      nextStar = rand(9, 16);
+      var fromLeft = Math.random() < 0.5, ph = photoBox();
+      stars.push({ x: fromLeft ? ph.x0 + rand(0, ph.w * 0.25) : ph.x1 - rand(0, ph.w * 0.25), y: ph.y0 + rand(ph.h * 0.2, ph.h * 0.42), x0: ph.x0, x1: ph.x1,
+        vx: (fromLeft ? 1 : -1) * rand(9, 13) * (small ? 0.7 : 1), vy: rand(2, 3.5), life: 1, trail: [] });
+    }
+    for (var s = stars.length - 1; s >= 0; s--) {
+      var st = stars[s];
+      st.x += st.vx * f; st.y += st.vy * f; st.life -= 0.012 * f;
+      st.trail.push([st.x, st.y]); if (st.trail.length > 26) st.trail.shift();
+      if (Math.random() < 0.6) sparks.push({ kind: 'dust', x: st.x, y: st.y, vx: rand(-.6, .6), vy: rand(.2, 1.2), life: 0.9, decay: 0.02, s: rand(4, 9), rot: 0 });
+      fx.lineCap = 'round';
+      for (var k = 1; k < st.trail.length; k++) {
+        var a = k / st.trail.length;
+        fx.strokeStyle = 'rgba(255,226,150,' + (a * 0.85 * Math.max(0, st.life)).toFixed(3) + ')';
+        fx.lineWidth = a * 3.4;
+        fx.beginPath(); fx.moveTo(st.trail[k - 1][0], st.trail[k - 1][1]); fx.lineTo(st.trail[k][0], st.trail[k][1]); fx.stroke();
+      }
+      fx.globalAlpha = Math.max(0, st.life); fx.drawImage(STAR, st.x - 15, st.y - 15, 30, 30); fx.globalAlpha = 1;
+      if (st.life <= 0 || st.x < st.x0 - 20 || st.x > st.x1 + 20) stars.splice(s, 1);
+    }
+    for (var i = sparks.length - 1; i >= 0; i--) {
+      var p = sparks[i];
+      p.vy += (p.kind === 'chip' ? 0.22 : p.kind === 'confetti' ? 0.12 : 0.06) * f; p.vx *= Math.pow(p.kind === 'confetti' ? 0.96 : 0.985, f);
+      if (p.kind === 'confetti') { p.vy = Math.min(p.vy, 2.2); p.vx += Math.sin(p.flip * 0.5) * 0.08 * f; }
+      p.x += p.vx * f; p.y += p.vy * f; p.life -= p.decay * f; p.rot += 0.08 * f;
+      if (p.life <= 0) { sparks.splice(i, 1); continue; }
+      fx.globalAlpha = Math.min(1, p.life * 1.4);
+      fx.save(); fx.translate(p.x, p.y); fx.rotate(p.rot);
+      if (p.kind === 'chip') {
+        p.flip += 0.25 * f; fx.scale(Math.cos(p.flip), 1);
+        fx.beginPath(); fx.arc(0, 0, p.s, 0, TAU); fx.fillStyle = p.col; fx.fill();
+        fx.setLineDash([p.s * 0.5, p.s * 0.55]); fx.lineWidth = p.s * 0.28; fx.strokeStyle = '#fff';
+        fx.beginPath(); fx.arc(0, 0, p.s * 0.82, 0, TAU); fx.stroke(); fx.setLineDash([]);
+        fx.beginPath(); fx.arc(0, 0, p.s * 0.45, 0, TAU); fx.lineWidth = 1.2; fx.strokeStyle = 'rgba(255,255,255,.85)'; fx.stroke();
+      } else if (p.kind === 'confetti') {
+        p.flip += 0.22 * f; fx.scale(1, Math.cos(p.flip));
+        fx.fillStyle = p.col; fx.fillRect(-p.s / 2, -p.s * 0.8, p.s, p.s * 1.6);
+      } else if (p.kind === 'gold') {
+        fx.drawImage(GOLD, -p.s / 2, -p.s / 2, p.s, p.s);
+      } else {
+        fx.drawImage(STAR, -p.s / 2, -p.s / 2, p.s, p.s);
+      }
+      fx.restore();
+    }
+    fx.globalAlpha = 1;
+  }
+
+  /* ================= Reduced motion: garland and steady lights, nothing moves ================= */
+  if (reduce) {
+    window.addEventListener('resize', layout);
+    window.addEventListener('load', layout);
+    layout();
+    return;
+  }
+
+  /* ================= Loop ================= */
+  var visible = true, running = false, last = 0;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) start(); }).observe(hero);
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) start(); });
+  window.addEventListener('resize', layout);
+  function start() { if (!running) { running = true; last = 0; requestAnimationFrame(step); } }
+
+  function step(now) {
+    if (!visible || document.hidden) { running = false; return; }
+    var dt = Math.min(50, now - (last || now)); last = now;
+    var f = dt / 16.7, t = (now - t0) / 1000;
+
+    // Opening: the garland unrolls from both outer ends to the middle in 1.6s; ornaments drop as it passes them.
+    if (prog < 1) {
+      prog = Math.min(1, t / 1.6);
+      var cut = ((1 - easeOut(prog)) * 100).toFixed(2);
+      garlands.forEach(function (gEl) { gEl.style.clipPath = prog < 1 ? 'inset(-20% ' + cut + '% -80% 0)' : ''; });
+    }
+    var shown = easeOut(prog);
+
+    // Wind: slow breathing plus a gust every 6–12s.
+    nextGust -= dt / 1000;
+    if (nextGust <= 0) { gustTarget = rand(1.6, 3.2) * (Math.random() < 0.5 ? -1 : 1); nextGust = rand(6, 12); }
+    gust += (gustTarget - gust) * 0.03 * f; gustTarget *= Math.pow(0.985, f);
+    wind = Math.sin(t * 0.23) * 0.45 + Math.sin(t * 0.07 + 1) * 0.3 + gust;
+
+    for (var i = 0; i < bobs.length; i++) {
+      var b = bobs[i];
+      if (!b.dropped && b.u <= shown + 0.02) { b.dropped = true; b.v = rand(-5, 5); }
+      if (b.dropped) {
+        b.vy += (0 - b.y) * 0.09 * f; b.vy *= Math.pow(0.82, f); b.y += b.vy * f;
+        b.opacity = Math.min(1, b.opacity + 0.12 * f);
+      }
+      var target = Math.sin(t * 0.9 + b.phase) * b.sway + wind * 2.2 * (b.half ? -1 : 1);
+      b.v += (target - b.a) * b.k * 16 * f;
+      b.v *= Math.pow(0.968, f);
+      b.a += b.v * f;
+      b.el.style.opacity = b.opacity.toFixed(3);
+      b.el.style.transform = 'translateY(' + b.y.toFixed(1) + 'px) rotate(' + b.a.toFixed(2) + 'deg)';
+    }
+
+    drawSnow(f, t);
+    drawLights(t, false);
+    drawFx(f, dt);
     requestAnimationFrame(step);
   }
-  loop(performance.now());
+
+  layout();
+  window.addEventListener('load', layout);
+  setTimeout(layout, 1200);
+  start();
 })();
