@@ -105,6 +105,22 @@
         document.head.appendChild(link);
       })();
     </script>
+    <script>
+      // Christmas dressing (xmas.css / xmas.js): on through 2026-12-25 in Japan time. ?xmas=1|0 or ?now= override for checks.
+      (function () {
+        var q = location.search, m = /[?&]xmas=([01])/.exec(q), n = /[?&]now=([^&]+)/.exec(q);
+        var on;
+        if (m) on = m[1] === '1';
+        else {
+          var t = n ? Date.parse(decodeURIComponent(n[1])) : Date.now();
+          if (isNaN(t)) t = Date.now();
+          var jst = new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
+          on = jst >= '2026-12-01' && jst <= '2026-12-25';
+        }
+        if (on) document.documentElement.classList.add('is-xmas');
+      })();
+    </script>
+    <link rel="stylesheet" href="./xmas.css?v=20261209" />
     <link rel="preload" href="./fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -561,5 +577,6 @@
     <script src="./week-core.js?v=20261010copy"></script>
     <script src="./script.js?v=20261031weekoff"></script>
     <script defer src="./king.js?v=20261102badge"></script>
+    <script defer src="./xmas.js?v=20261209"></script>
   </body>
 </html>
