@@ -26,7 +26,7 @@
     <meta property="og:title" content="新潟・古町のポーカールーム ちょんまげ｜初心者歓迎・無料講習あり" />
     <meta property="og:description" content="新潟市中央区・古町のポーカールーム「ちょんまげ」。初心者講習無料、おひとり様・見学も歓迎。明るい店内でポーカーを気軽に楽しめます。" />
     <meta property="og:url" content="https://chonmagepoker.com/" />
-    <meta property="og:image" content="https://chonmagepoker.com/images/og-image.jpg?v=2" />
+    <meta property="og:image" content="https://chonmagepoker.com/images/og-image.jpg?v=4" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="古町で、気軽にポーカーを。ポーカールーム ちょんまげ" />
@@ -45,7 +45,7 @@
             "slogan": "笑顔で遊んで、笑顔で帰れる。古町の明るいポーカールーム",
             "description": "新潟市中央区・古町の明るく気軽なポーカールーム。初心者講習無料、おひとり様・見学も歓迎です。ポーカー戦略学習ツール「GTO Wizard」のパートナー店舗です。",
             "url": "https://chonmagepoker.com/",
-            "image": "https://chonmagepoker.com/images/og-image.jpg?v=2",
+            "image": "https://chonmagepoker.com/images/og-image.jpg?v=4",
             "telephone": "+81-80-1470-0011",
             "priceRange": "¥500〜",
             "address": {
@@ -105,6 +105,22 @@
         document.head.appendChild(link);
       })();
     </script>
+    <script>
+      // Christmas dressing (xmas.css / xmas.js): on through 2026-12-25 in Japan time. ?xmas=1|0 or ?now= override for checks.
+      (function () {
+        var q = location.search, m = /[?&]xmas=([01])/.exec(q), n = /[?&]now=([^&]+)/.exec(q);
+        var on;
+        if (m) on = m[1] === '1';
+        else {
+          var t = n ? Date.parse(decodeURIComponent(n[1])) : Date.now();
+          if (isNaN(t)) t = Date.now();
+          var jst = new Date(t + 9 * 3600e3).toISOString().slice(0, 10);
+          on = jst >= '2026-12-01' && jst <= '2026-12-25';
+        }
+        if (on) document.documentElement.classList.add('is-xmas');
+      })();
+    </script>
+    <link rel="stylesheet" href="./xmas.css?v=20261209" />
     <link rel="preload" href="./fonts/archivo-black-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,12 +128,12 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" /></noscript>
     <!-- One stylesheet built from styles.css, v2.css, timeline.css, activity.css, news.css, story.css and king.css by scripts/build-home-css.mjs. -->
-    <link rel="stylesheet" href="./home.css?v=57142b1f7f" />
-    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261006chip" />
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261006chip" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261006chip" />
-    <link rel="shortcut icon" href="/favicon.ico?v=20261006chip" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261006chip" />
+    <link rel="stylesheet" href="./home.css?v=c783619d18" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261209chair" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261209chair" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261209chair" />
+    <link rel="shortcut icon" href="/favicon.ico?v=20261209chair" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261209chair" />
     <!-- Opening preloader: shown once per page load (short on return visits), skipped in the admin preview. -->
     <style>
       html.is-loading{overflow:hidden}
@@ -291,7 +307,7 @@
     <div class="noise" aria-hidden="true"></div>
     <header class="site-header">
       <a class="brand brand--logo" href="#top" aria-label="ちょんまげ ホーム">
-        <img src="./images/logo-header.webp" width="333" height="136" alt="POKER ROOM CHONMAGE" />
+        <img src="./images/logo-dark.webp" width="333" height="136" alt="POKER ROOM CHONMAGE" />
       </a>
       <nav aria-label="メインナビゲーション">
         <a href="#today">TODAY</a>
@@ -332,18 +348,19 @@
     <main id="top">
       <section class="hero hero-v2" aria-labelledby="hero-title">
         <div class="hero-slides" aria-hidden="true">
-          <figure class="hero-slide hero-slide--one"><picture><source media="(max-width: 480px)" type="image/avif" srcset="./images/interior-mobile-800.avif 800w, ./images/interior-mobile.avif 1086w" sizes="100vw" /><source media="(max-width: 480px)" srcset="./images/interior-mobile-800.webp 800w, ./images/interior-mobile.webp 1086w" sizes="100vw" /><source type="image/avif" srcset="./images/interior-wide-800.avif 800w, ./images/interior-wide.avif 1448w" sizes="100vw" /><img src="./images/interior-wide.webp" srcset="./images/interior-wide-800.webp 800w, ./images/interior-wide.webp 1448w" sizes="100vw" alt="" width="1448" height="1086" fetchpriority="high" decoding="async" /></picture></figure>
+          <figure class="hero-slide hero-slide--one"><picture><source type="image/avif" srcset="./images/storefront-night-800.avif 800w, ./images/storefront-night.avif 1448w" sizes="(min-width: 1100px) 54vw, 100vw" /><img src="./images/storefront-night.webp" srcset="./images/storefront-night-800.webp 800w, ./images/storefront-night.webp 1448w" sizes="(min-width: 1100px) 54vw, 100vw" alt="古町通り沿い、1階にあるちょんまげのガラス張りの店先" width="1448" height="1086" fetchpriority="high" decoding="async" /></picture></figure>
         </div>
         <div class="hero-wash" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p class="eyebrow reveal">NIIGATA · FURUMACHI 6 · POKER ROOM</p>
+          <p class="eyebrow reveal">古町の通り沿い、ビルの1階にあるポーカールーム</p>
           <div class="hero-message">
             <div class="hero-headline-row">
               <h1 id="hero-title" class="reveal"><span>古町で、</span><span>気軽に</span><span class="accent-word">ポーカーを。</span></h1>
               <img class="hero-sticker" src="./images/hero-sticker.webp" srcset="./images/hero-sticker-240.webp 240w, ./images/hero-sticker.webp 400w, ./images/hero-sticker-800.webp 800w" sizes="(min-width: 1100px) 275px, (min-width: 700px) 300px, 28vw" alt="はじめてでも安心" width="400" height="400" decoding="async" />
             </div>
             <div class="hero-bottom reveal">
-              <p>初めてでも、ひとりでも。<br />明るい空間で、今日から一緒に。</p>
+              <p>初めてでも、ひとりでも。<br />通りから、そのまま座れます。</p>
+              <p class="hero-price">施設利用料 <b>¥500</b>〜<span>初心者講習は無料</span></p>
               <a class="round-link" href="#today" aria-label="今日のゲームを見る"><span>今日の<br />ゲーム</span><b>↘</b></a>
             </div>
           </div>
@@ -360,7 +377,7 @@
 
       <!-- 来店特典 main banner, under the hero; script.js hides it from 10/19 (JST). -->
       <section class="today section-pad is-stale" id="today" aria-labelledby="today-stale-title">
-        <div class="section-kicker reveal"><span>01</span><span>WHAT'S ON TODAY</span></div>
+        <div class="section-kicker reveal"><span>今日のゲーム</span><span>TODAY</span></div>
         <!-- Filled from data/events.json only when its date is today in Japan. The static default is the official-X message below. -->
         <div class="today-live-content" hidden>
           <div class="today-heading">
@@ -422,7 +439,7 @@
       </section>
 
       <section class="news section-pad" id="news" aria-labelledby="news-title">
-        <div class="section-kicker reveal"><span>02</span><span>NEWS FROM CHONMAGE</span></div>
+        <div class="section-kicker reveal"><span>お知らせ</span><span>NEWS</span></div>
         <div class="news-heading">
           <h2 id="news-title" class="reveal">最新の<br /><span class="news-name">ちょんまげ。</span></h2>
         </div>
@@ -438,7 +455,7 @@
       </section>
 
       <section class="first section-pad" id="first" aria-labelledby="first-title">
-        <div class="section-kicker reveal"><span>03</span><span>YOUR FIRST VISIT</span></div>
+        <div class="section-kicker reveal"><span>はじめての方へ</span><span>FIRST VISIT</span></div>
         <div class="first-layout">
           <div class="first-sticky">
             <h2 id="first-title" class="reveal"><span class="first-lead">ポーカー<wbr />の店、</span><br /><em><span class="first-question">初めて<wbr />ですか？</span></em></h2>
@@ -461,14 +478,14 @@
 
       <section class="space" id="space" aria-labelledby="space-title">
         <div class="space-intro section-pad">
-          <div class="section-kicker reveal"><span>04</span><span>INSIDE CHONMAGE</span></div>
+          <div class="section-kicker reveal"><span>店内</span><span>SPACE</span></div>
           <h2 id="space-title" class="reveal">明るくて、<br /><span>ゆったり。</span></h2>
           <p class="reveal">“ポーカー店は入りにくい”を、ここでは忘れてください。白く開放的な空間に、3台のテーブル。遊ぶ人の距離も、ちょうどいい。笑顔で遊んで、笑顔で帰れる。そんな時間を、古町で。</p>
         </div>
         <div class="photo-rail" data-drag-scroll>
-          <figure class="photo-card photo-card--wide"><picture><source type="image/avif" srcset="./images/interior-wide-800.avif 800w, ./images/interior-wide.avif 1448w" sizes="(max-width: 900px) 84vw, min(75vw, 920px)" /><img src="./images/interior-wide.webp" srcset="./images/interior-wide-800.webp 800w, ./images/interior-wide.webp 1448w" sizes="(max-width: 900px) 84vw, min(75vw, 920px)" alt="白を基調とした明るい店内" width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption><span>01</span>3 TABLES · OPEN SPACE</figcaption></figure>
-          <figure class="photo-card"><picture><source type="image/avif" srcset="./images/poker-table-detail-800.avif 800w, ./images/poker-table-detail.avif 1448w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" /><img src="./images/poker-table-detail.webp" srcset="./images/poker-table-detail-800.webp 800w, ./images/poker-table-detail.webp 1448w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" alt="ポーカーテーブルと椅子が並ぶ店内" width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption><span>02</span>PLAY TOGETHER</figcaption></figure>
-          <figure class="photo-card"><picture><source type="image/avif" srcset="./images/storefront-night-800.avif 800w, ./images/storefront-night.avif 1448w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" /><img src="./images/storefront-night.webp" srcset="./images/storefront-night-800.webp 800w, ./images/storefront-night.webp 1448w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" alt="古町モールに面したちょんまげの夜の外観" width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption><span>03</span>RIGHT IN FURUMACHI</figcaption></figure>
+          <figure class="photo-card photo-card--wide"><picture><source type="image/avif" srcset="./images/interior-wide-800.avif 800w, ./images/interior-wide.avif 1448w" sizes="(max-width: 900px) 84vw, min(75vw, 920px)" /><img src="./images/interior-wide.webp" srcset="./images/interior-wide-800.webp 800w, ./images/interior-wide.webp 1448w" sizes="(max-width: 900px) 84vw, min(75vw, 920px)" alt="白を基調とした明るい店内" width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption>テーブル3台、白い店内</figcaption></figure>
+          <figure class="photo-card"><picture><source type="image/avif" srcset="./images/poker-table-detail-800.avif 800w, ./images/poker-table-detail.avif 1448w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" /><img src="./images/poker-table-detail.webp" srcset="./images/poker-table-detail-800.webp 800w, ./images/poker-table-detail.webp 1448w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" alt="ポーカーテーブルと椅子が並ぶ店内" width="1448" height="1086" loading="lazy" decoding="async" /></picture><figcaption>自動シャッフラー付きのテーブル</figcaption></figure>
+          <figure class="photo-card"><picture><source type="image/avif" srcset="./images/story/anniversary-group-800.avif 800w, ./images/story/anniversary-group-1600.avif 1600w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" /><img src="./images/story/anniversary-group-800.webp" srcset="./images/story/anniversary-group-800.webp 800w, ./images/story/anniversary-group-1600.webp 1600w" sizes="(max-width: 900px) 84vw, min(72vw, 867px)" alt="1周年の日、テーブルを囲むお客さんとスタッフ" width="1600" height="1200" loading="lazy" decoding="async" /></picture><figcaption>1周年の日。みんなで</figcaption></figure>
         </div>
         <p class="drag-hint"><b class="drag-hint-pc">DRAG TO EXPLORE</b><b class="drag-hint-sp">スワイプして店内を見る</b> <span aria-hidden="true">→</span></p>
       </section>
@@ -506,7 +523,7 @@
       </section>
 
       <section class="price section-pad" id="price" aria-labelledby="price-title">
-        <div class="section-kicker reveal"><span>05</span><span>START LIGHT</span></div>
+        <div class="section-kicker reveal"><span>料金</span><span>PRICE</span></div>
         <div class="price-layout">
           <div>
             <p class="price-lead reveal">まずは、気軽に。</p>
@@ -521,7 +538,7 @@
       </section>
 
       <section class="comfort section-pad" aria-labelledby="comfort-title">
-        <div class="section-kicker reveal"><span>06</span><span>STAY COMFORTABLE</span></div>
+        <div class="section-kicker reveal"><span>過ごしやすさ</span></div>
         <h2 id="comfort-title" class="reveal"><span class="comfort-lead">ちゃんと、</span><br /><span class="comfort-phrase">過ごし<wbr />やすい。</span></h2>
         <div class="comfort-grid">
           <div class="comfort-card reveal"><svg class="comfort-icon" aria-hidden="true" focusable="false" width="32" height="32" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /> </svg><strong>明るい店内</strong><small>OPEN & BRIGHT</small></div>
@@ -560,5 +577,6 @@
     <script src="./week-core.js?v=20261010copy"></script>
     <script src="./script.js?v=20261031weekoff"></script>
     <script defer src="./king.js?v=20261102badge"></script>
+    <script defer src="./xmas.js?v=20261209"></script>
   </body>
 </html>

@@ -234,7 +234,7 @@ ${GENERATED_MARKER}
   <meta property="og:title" content="開催スケジュール｜ポーカールーム ちょんまげ" />
   <meta property="og:description" content="フリーロールやトーナメントの開始時刻と参加費を日付ごとに掲載しています。" />
   <meta property="og:url" content="${PAGE_URL}" />
-  <meta property="og:image" content="https://chonmagepoker.com/images/og-image.jpg?v=2" />
+  <meta property="og:image" content="https://chonmagepoker.com/images/og-image.jpg?v=4" />
   <meta property="og:locale" content="ja_JP" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@ChonmageNiigata" />
@@ -243,14 +243,14 @@ ${GENERATED_MARKER}
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" /></noscript>
-  <link rel="stylesheet" href="../styles.css?v=20261006perf" />
-  <link rel="stylesheet" href="../v2.css?v=20261006logo2" />
+  <link rel="stylesheet" href="../styles.css?v=20261210navy" />
+  <link rel="stylesheet" href="../v2.css?v=20261210navy" />
   <link rel="stylesheet" href="../news.css?v=20261014credit" />
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261006chip" />
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261006chip" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261006chip" />
-  <link rel="shortcut icon" href="/favicon.ico?v=20261006chip" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261006chip" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261209chair" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261209chair" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261209chair" />
+  <link rel="shortcut icon" href="/favicon.ico?v=20261209chair" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261209chair" />
   <script type="application/ld+json">
 ${JSON.stringify(graph, null, 2).replaceAll('<', '\\u003c')}
   </script>
