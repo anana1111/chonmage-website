@@ -507,7 +507,7 @@ footer .site-credit b { font-weight: 700; letter-spacing: .16em; color: rgba(255
 /* ── Brand refresh 2026-12 (see DESIGN.md) ─────────────────────────────────────────────
    The one sentence: the only poker room in Niigata on the street, at ground level.
    So the hero is the bright storefront, not a darkened room: no black wash, ink type on paper,
-   chair red as the single accent. Header sits on paper and uses the dark-line logo. */
+   navy + orange (deep orange #e85a24 for type on paper). Header sits on paper and uses the dark-line logo. */
 .site-header, .site-header.nav-ready { background: var(--paper); color: var(--ink); border-bottom: 1px solid var(--line); }
 .brand--logo img { filter: none; }
 .x-link { border-color: rgba(23, 24, 22, .35); }
@@ -525,7 +525,7 @@ footer .site-credit b { font-weight: 700; letter-spacing: .16em; color: rgba(255
 .hero-v2 .hero-slide img { object-position: 50% 62%; }
 .hero-v2 h1 { text-shadow: none; color: var(--ink); }
 .hero-v2 h1 .accent-word { color: var(--red); }
-.hero-v2 .eyebrow { color: var(--red); text-shadow: none; letter-spacing: .08em; font-weight: 800; }
+.hero-v2 .eyebrow { color: var(--blue); text-shadow: none; letter-spacing: .08em; font-weight: 800; }
 .hero-v2 .hero-bottom > p { color: rgba(23, 24, 22, .82); }
 .hero-v2 .hero-bottom > p.hero-price { margin-top: .9rem; font-size: 1rem; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
 .hero-price b { font-family: "Archivo Black", "Noto Sans JP", sans-serif; font-size: 1.6em; letter-spacing: -.02em; color: var(--red); margin: 0 .1em; }

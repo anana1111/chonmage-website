@@ -326,7 +326,7 @@ ${GA}  <meta charset="UTF-8" />
   <meta property="og:title" content="${attr(t.ogTitle)}" />
   <meta property="og:description" content="${attr(t.ogDesc)}" />
   <meta property="og:url" content="${url}" />
-  <meta property="og:image" content="${SITE}images/og-image.jpg?v=3" />
+  <meta property="og:image" content="${SITE}images/og-image.jpg?v=4" />
   <meta property="og:locale" content="${t.locale}" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@ChonmageNiigata" />
@@ -335,8 +335,8 @@ ${GA}  <meta charset="UTF-8" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" /></noscript>
-  <link rel="stylesheet" href="${rootRel}styles.css?v=20261209brand" />
-  <link rel="stylesheet" href="${rootRel}v2.css?v=20261209brand" />
+  <link rel="stylesheet" href="${rootRel}styles.css?v=20261210navy" />
+  <link rel="stylesheet" href="${rootRel}v2.css?v=20261210navy" />
   <link rel="stylesheet" href="${rootRel}news.css?v=20261014credit" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261209chair" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261209chair" />

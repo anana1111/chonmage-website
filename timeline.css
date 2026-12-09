@@ -46,7 +46,7 @@
 .timeline-card[data-state="past"] { background: #f3f1ea; border-top-color: #c3c4bf; }
 .timeline-card[data-state="past"] .timeline-card__time { color: #6a6c68; }
 .timeline-card[data-state="past"] .timeline-card__title { color: #3b3d3a; }
-.timeline-card[data-state="now"] { box-shadow: inset 0 0 0 2px var(--blue), 0 10px 32px rgba(216, 30, 30, .12); }
+.timeline-card[data-state="now"] { box-shadow: inset 0 0 0 2px var(--blue), 0 10px 32px rgba(39, 56, 112, .12); }
 .timeline-card[data-state="next"] { box-shadow: inset 0 0 0 2px var(--orange), 0 10px 32px rgba(242, 107, 56, .12); }
 .timeline-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .timeline-card__time {
@@ -293,7 +293,7 @@
 .week-game-toggle::after { content: ""; width: .38em; height: .38em; margin-top: -.2em; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); transition: transform .2s var(--ease-out), margin .2s var(--ease-out); }
 .week-game-details[open] .week-game-toggle { border-color: var(--blue); background: var(--blue); color: #fff; opacity: 1; }
 .week-game-details[open] .week-game-toggle::after { margin-top: .2em; transform: rotate(-135deg); }
-@media (hover: hover) and (pointer: fine) { .week-game-details > summary:hover { background: rgba(216, 30, 30, .06); } }
+@media (hover: hover) and (pointer: fine) { .week-game-details > summary:hover { background: rgba(39, 56, 112, .06); } }
 .week-game-details > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .week-game-times { grid-column: 2; display: grid; font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; opacity: .72; }
 .week-game-details > summary > .week-game-toggle { grid-row: 1; grid-column: 3; }
@@ -301,7 +301,7 @@
 .week-game-title { min-width: 0; font-size: clamp(.9rem, 1.05vw, 1.02rem); font-weight: 800; letter-spacing: -.01em; overflow-wrap: anywhere; }
 .week-game.is-ring .week-game-time { font-size: .72rem; }
 .week-game.is-ring .week-game-title { font-size: .78rem; font-weight: 500; opacity: .72; }
-.week-game-entry { display: grid; gap: .25rem; margin: .55rem 0 .15rem; padding: .55rem .65rem; border-radius: 10px; background: rgba(216, 30, 30, .06); font-size: .76rem; }
+.week-game-entry { display: grid; gap: .25rem; margin: .55rem 0 .15rem; padding: .55rem .65rem; border-radius: 10px; background: rgba(39, 56, 112, .06); font-size: .76rem; }
 .week-game-entry div { display: flex; justify-content: space-between; gap: .75rem; }
 .week-game-entry dt { font-size: .64rem; font-weight: 800; letter-spacing: .1em; opacity: .62; align-self: center; }
 .week-game-entry dd { margin: 0; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -328,7 +328,7 @@
 .okibake a::before { content: "☎"; font-size: .95em; }
 @media (hover: hover) and (pointer: fine) { .okibake a:hover { opacity: .88; } }
 .okibake-copy { padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: .8rem; font-weight: 800; cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { .okibake-copy:hover { background: rgba(216, 30, 30, .06); } }
+@media (hover: hover) and (pointer: fine) { .okibake-copy:hover { background: rgba(39, 56, 112, .06); } }
 .okibake-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .okibake-copied { font-size: .78rem; color: var(--blue); }
 .okibake-copied:empty { display: none; }
