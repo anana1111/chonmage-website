@@ -3,6 +3,7 @@
 # notes, so keep them off the public site and out of search results.
 exclude:
   - README.md
+  - DESIGN.md
   - admin/README.md
   - data/README.md
   - data/week-upload/README.md
