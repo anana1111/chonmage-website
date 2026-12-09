@@ -336,7 +336,7 @@ ${GA}  <meta charset="UTF-8" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" /></noscript>
   <link rel="stylesheet" href="${rootRel}styles.css?v=20261210navy" />
-  <link rel="stylesheet" href="${rootRel}v2.css?v=20261210navy" />
+  <link rel="stylesheet" href="${rootRel}v2.css?v=20261210today" />
   <link rel="stylesheet" href="${rootRel}news.css?v=20261014credit" />
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261209chair" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261209chair" />
