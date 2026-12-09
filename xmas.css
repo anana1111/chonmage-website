@@ -50,3 +50,6 @@ html.is-xmas .hero.hero-v2 { --g-w: 100vw; --g-h: calc(var(--g-w) / 4); }
 @media (prefers-reduced-motion: reduce) {
   .is-xmas .xmas-hat, .is-xmas .xmas-logo-hat, .is-xmas .hero-v2 h1 .accent-word { animation: none; }
 }
+
+/* Closing section: snow, lights and the shop signs glowing, between the dark overlay and the words. */
+.is-xmas .xmas-cta-fx { position: absolute; left: 0; top: 0; pointer-events: none; }
