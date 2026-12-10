@@ -128,7 +128,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&amp;display=swap" /></noscript>
     <!-- One stylesheet built from styles.css, v2.css, timeline.css, activity.css, news.css, story.css and king.css by scripts/build-home-css.mjs. -->
-    <link rel="stylesheet" href="./home.css?v=81c258c73f" />
+    <link rel="stylesheet" href="./home.css?v=3dca240329" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=20261209chair" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=20261209chair" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261209chair" />
@@ -310,9 +310,8 @@
         <img src="./images/logo-dark.webp" width="333" height="136" alt="POKER ROOM CHONMAGE" />
       </a>
       <nav aria-label="メインナビゲーション">
-        <a href="#today">TODAY</a>
-        <a href="#king">KING</a>
         <a href="#news">NEWS</a>
+        <a href="#king">KING</a>
         <a href="#first">FIRST VISIT</a>
         <a href="#space">SPACE</a>
         <a href="#access">ACCESS</a>
@@ -320,13 +319,12 @@
       </nav>
       <div class="header-actions">
         <a class="x-link" href="https://x.com/ChonmageNiigata" target="_blank" rel="noreferrer" aria-label="ちょんまげ公式Xを開く">X <span>↗</span></a>
-        <a class="header-cta" href="#today">今日のゲーム <span>↘</span></a>
+        <a class="header-cta" href="#news">最新情報 <span>↘</span></a>
         <button class="menu-button" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="メニューを開く" hidden>MENU <span aria-hidden="true">☰</span></button>
       </div>
       <nav class="mobile-nav" id="mobile-nav" aria-label="モバイルナビゲーション">
-        <a href="#today">TODAY</a>
-        <a href="#king">KING</a>
         <a href="#news">NEWS</a>
+        <a href="#king">KING</a>
         <a href="#first">FIRST VISIT</a>
         <a href="#space">SPACE</a>
         <a href="#price">PRICE</a>
@@ -361,7 +359,7 @@
             <div class="hero-bottom reveal">
               <p>初めてでも、ひとりでも。<br />通りから、そのまま座れます。</p>
               <p class="hero-price">施設利用料 <b>¥500</b>〜<span>初心者講習は無料</span></p>
-              <a class="round-link" href="#today" aria-label="今日のゲームを見る"><span>今日の<br />ゲーム</span><b>↘</b></a>
+              <a class="round-link" href="#news" aria-label="最新情報を見る"><span>最新<br />情報</span><b>↘</b></a>
             </div>
           </div>
         </div>
@@ -369,52 +367,21 @@
         <div class="hero-schedule is-stale" aria-label="最新の営業・イベント情報">
           <div class="schedule-date"><span id="hero-schedule-date">LATEST INFO</span><strong id="hero-business-status"><i></i> <span id="hero-business-status-text">最新情報はXで確認</span></strong></div>
           <div class="hero-event-detail" data-hero-event="open" hidden><span>OPEN</span><strong></strong></div>
-          <a class="hero-event-detail" data-hero-event="next" href="#today" hidden><span>NEXT</span><strong></strong></a>
-          <a class="hero-event-detail" data-hero-event="main" href="#today" hidden><span>MAIN</span><strong></strong></a>
+          <a class="hero-event-detail" data-hero-event="next" href="./schedule/" hidden><span>NEXT</span><strong></strong></a>
+          <a class="hero-event-detail" data-hero-event="main" href="./schedule/" hidden><span>MAIN</span><strong></strong></a>
           <a class="schedule-x" href="https://x.com/ChonmageNiigata" target="_blank" rel="noreferrer"><span>LATEST</span><strong>Xで確認 ↗</strong></a>
         </div>
       </section>
 
       <!-- 来店特典 main banner, under the hero; script.js hides it from 10/19 (JST). -->
-      <section class="today section-pad is-stale" id="today" aria-labelledby="today-stale-title">
-        <div class="section-kicker reveal"><span>今日のゲーム</span><span>TODAY</span></div>
-        <!-- Filled from data/events.json only when its date is today in Japan. The static default is the official-X message below. -->
-        <div class="today-live-content" hidden>
-          <div class="today-heading">
-            <h2 id="today-title" class="reveal">今日の<br />ゲーム。</h2>
-            <div class="today-summary reveal"><span>TODAY</span><strong></strong><p></p></div>
-          </div>
-          <div class="event-list"></div>
-          <p class="schedule-note reveal">※「置きバケ連絡締切」と「トーナメント最終受付」は異なります。最終受付時間は公式Xまたは店舗へご確認ください。</p>
-        </div>
 
-        <div class="today-stale-message">
-          <h2 id="today-stale-title">今日の予定は、<br />公式Xでお知らせします。</h2>
-          <p>営業時間・トーナメント・リングゲームは、その日のうちに公式Xで発表しています。</p>
-          <div class="today-stale-actions">
-            <a href="https://x.com/ChonmageNiigata" target="_blank" rel="noreferrer" class="today-stale-x">公式Xで今日の予定を見る <span aria-hidden="true">↗</span></a>
-            <a href="./schedule/" class="today-stale-sub">日付ごとの開催スケジュール <span aria-hidden="true">→</span></a>
-          </div>
+      <section class="news section-pad" id="news" aria-labelledby="news-title">
+        <div class="section-kicker reveal"><span>お知らせ</span><span>NEWS</span></div>
+        <div class="news-heading">
+          <h2 id="news-title" class="reveal">最新の<br /><span class="news-name">ちょんまげ。</span></h2>
         </div>
-
-        <!-- Filled from data/week.json (the weekly schedule picture) while that week is current. -->
-        <div class="week" id="week" aria-labelledby="week-title" hidden>
-          <div class="week-head">
-            <h3 id="week-title"><span>THIS WEEK</span>今週のスケジュール</h3>
-            <p class="week-range"></p>
-          </div>
-          <ol class="week-list"></ol>
-          <ul class="week-notes" hidden></ul>
-          <p class="week-note">週間スケジュールより（<a href="./schedule/">日付ごとの一覧</a>）。当日の変更は<a class="week-source" href="https://x.com/ChonmageNiigata" target="_blank" rel="noreferrer">公式X <span aria-hidden="true">↗</span></a>でお知らせします。</p>
-        </div>
-
-        <!-- Shown instead of 「今週のスケジュール」 once data/week.json has no day left (it comes back with the next week's data). -->
-        <div class="week-off" id="week-off" hidden>
-          <p>最新のスケジュールは公式Xでお知らせしています。</p>
-          <a class="week-off-link" href="https://x.com/ChonmageNiigata" target="_blank" rel="noreferrer">最新スケジュールは公式Xへ <span aria-hidden="true">↗</span></a>
-        </div>
-
-        <!-- activity.js moves this line above 「今日このあと」 once today's games render. -->
+        <div class="news-grid" aria-live="polite"><p class="news-empty">最近のニュースは NEWS一覧でご確認ください。</p></div>
+        <div class="news-more"><a class="all-news-link" href="./news/">NEWS一覧を見る <span aria-hidden="true">→</span></a></div>
         <p class="okibake reveal"><span>置きバケはお電話で受け付けています。</span><a href="tel:08014700011">080-1470-0011</a><button type="button" class="okibake-copy" data-copy="080-1470-0011">番号をコピー</button><span class="okibake-copied" role="status" aria-live="polite"></span></p>
       </section>
 
@@ -440,14 +407,6 @@
         </div>
       </section>
 
-      <section class="news section-pad" id="news" aria-labelledby="news-title">
-        <div class="section-kicker reveal"><span>お知らせ</span><span>NEWS</span></div>
-        <div class="news-heading">
-          <h2 id="news-title" class="reveal">最新の<br /><span class="news-name">ちょんまげ。</span></h2>
-        </div>
-        <div class="news-grid" aria-live="polite"><p class="news-empty">最近のニュースは NEWS一覧でご確認ください。</p></div>
-        <div class="news-more"><a class="all-news-link" href="./news/">NEWS一覧を見る <span aria-hidden="true">→</span></a></div>
-      </section>
 
       <section class="ticker" aria-label="店舗の特徴">
         <div class="ticker-track">
@@ -533,7 +492,7 @@
           </div>
           <div class="price-copy reveal">
             <p>フリーロール開催日は、1回目のエントリーが無料で、ドリンクが1杯付きます。施設利用料500円が必要なため、再エントリーや追加のドリンクがなければ、お支払いは合計500円です。</p>
-            <p>開催日・開始時刻は、<a href="#today">当日のスケジュール</a>をご確認ください。</p>
+            <p>開催日・開始時刻は、<a href="./schedule/">開催スケジュール</a>をご確認ください。</p>
             <dl><div><dt>施設利用料</dt><dd>¥500</dd></div><div><dt>フリーロール</dt><dd>1回目 ¥0</dd></div><div><dt>初心者講習</dt><dd>FREE</dd></div></dl>
           </div>
         </div>
@@ -558,7 +517,7 @@
           <h2 id="cta-title" class="reveal">今日、<br /><span class="cta-question">遊びに<wbr />来ませんか？</span></h2>
           <div class="cta-actions reveal">
             <a href="https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%83%BC%E3%82%AB%E3%83%BC%E3%83%AB%E3%83%BC%E3%83%A0%20%E3%81%A1%E3%82%87%E3%82%93%E3%81%BE%E3%81%92&query_place_id=ChIJ0cF_OADJ9F8RCRn_DRdDsL8" target="_blank" rel="noreferrer">GOOGLE MAPS <span>↗</span></a>
-            <a href="#today">TODAY'S GAME <span>↑</span></a>
+            <a href="./schedule/">SCHEDULE <span>→</span></a>
             <a href="https://x.com/ChonmageNiigata" target="_blank" rel="noreferrer">OFFICIAL X <span>↗</span></a>
           </div>
           <div class="store-info reveal"><div><span>ADDRESS</span><p>新潟県新潟市中央区古町通6番町987-1<br />ミサワビル1階</p></div><div><span>OPEN</span><p>平日 17:00–23:30<br />土日祝 13:00–23:30</p></div><div><span>TEL</span><p><a href="tel:08014700011">080-1470-0011</a></p></div></div>
@@ -578,7 +537,7 @@
     <script src="./news-view.js?v=20261014home"></script>
     <script src="./week-core.js?v=20261010copy"></script>
     <script src="./script.js?v=20261031weekoff"></script>
-    <script defer src="./king.js?v=20261102badge"></script>
+    <script defer src="./king.js?v=20261210schedule"></script>
     <script defer src="./xmas.js?v=20261210v3"></script>
   </body>
 </html>

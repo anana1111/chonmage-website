@@ -340,7 +340,7 @@
       actions.append(rankingLink);
     }
     const schedule = node('a', 'king-next-button' + (next.ranking ? '' : ' is-primary'), '開催スケジュールを見る');
-    schedule.href = new URL('./#today', siteRoot).href;
+    schedule.href = new URL('./schedule/', siteRoot).href;
     actions.append(schedule);
     section.append(actions);
     return section;
