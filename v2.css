@@ -574,7 +574,7 @@ footer .site-credit b { font-weight: 700; letter-spacing: .16em; color: rgba(255
 .today-stale-sub { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: inherit; font-size: .88rem; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 /* The weekly "see X" fallback repeats the message above, so it stays hidden while the stale message shows. */
 .today.is-stale .week-off { display: none !important; }
-.today.is-stale .okibake { margin-top: clamp(2rem, 5vw, 3rem); }
+.news .okibake { margin-top: clamp(2rem, 5vw, 3rem); }
 @media (max-width: 520px) {
   .today-stale-actions { flex-direction: column; align-items: stretch; }
   .today-stale-actions .today-stale-x { justify-content: space-between; }
