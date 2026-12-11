@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2130920460166553604",
-  "updatedAt": "2026-12-10T23:20:26+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2131282837730955411",
+  "updatedAt": "2026-12-11T16:35:07+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2130920460166553604",
+    "url": "https://x.com/ChonmageNiigata/status/2131282837730955411",
     "mode": "auto"
   },
   "open": "17:00",
@@ -45,31 +45,31 @@
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2130920460166553604"
+        "url": "https://x.com/ChonmageNiigata/status/2131282837730955411"
       }
     },
     {
-      "id": "plo-1910",
+      "id": "event-1910",
       "time": "19:10",
       "type": "tournament",
-      "title": "PLOトーナメント 🕠",
-      "heroTitle": "PLOトーナメント 🕠",
+      "title": "ふるまちトーナメント 🕠",
+      "heroTitle": "ふるまちトーナメント 🕠",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
       "facts": [
         {
           "label": "ENTRY",
-          "value": "¥3,000"
+          "value": "¥2,500"
         },
         {
           "label": "STARTING STACK",
-          "value": "30,000pt"
+          "value": "25,000pt"
         }
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2130920460166553604"
+        "url": "https://x.com/ChonmageNiigata/status/2131282837730955411"
       },
       "isMain": true
     }
