@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2131584826763587786",
-  "updatedAt": "2026-12-12T23:43:01+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2131947223806013503",
+  "updatedAt": "2026-12-13T14:55:39+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2131584826763587786",
+    "url": "https://x.com/ChonmageNiigata/status/2131947223806013503",
     "mode": "auto"
   },
   "open": "13:00",
@@ -45,31 +45,31 @@
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2131584826763587786"
+        "url": "https://x.com/ChonmageNiigata/status/2131947223806013503"
       }
     },
     {
-      "id": "deep-1530",
+      "id": "event-1530",
       "time": "15:30",
-      "type": "tournament",
-      "title": "ふるまちトーナメントdeep 🕠",
-      "heroTitle": "ふるまちトーナメントdeep 🕠",
+      "type": "event",
+      "title": "超クレイジーパイナップル 🕠",
+      "heroTitle": "超クレイジーパイナップル 🕠",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
       "facts": [
         {
           "label": "ENTRY",
-          "value": "¥3,500"
+          "value": "¥4,000"
         },
         {
           "label": "STARTING STACK",
-          "value": "35,000pt"
+          "value": "40,000pt"
         }
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2131584826763587786"
+        "url": "https://x.com/ChonmageNiigata/status/2131947223806013503"
       }
     },
     {
@@ -93,7 +93,7 @@
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2131584826763587786"
+        "url": "https://x.com/ChonmageNiigata/status/2131947223806013503"
       },
       "isMain": true
     }
