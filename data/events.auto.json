@@ -1,15 +1,15 @@
 {
   "version": 2,
-  "date": "2026-12-13",
+  "date": "2026-12-14",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2131947223806013503",
-  "updatedAt": "2026-12-13T22:15:36+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2132029445339074855",
+  "updatedAt": "2026-12-14T22:54:42+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2131947223806013503",
+    "url": "https://x.com/ChonmageNiigata/status/2132029445339074855",
     "mode": "auto"
   },
-  "open": "13:00",
+  "open": "18:00",
   "status": "open",
   "summary": [
     "本日の開催情報です。",
@@ -17,85 +17,55 @@
   ],
   "ringGame": {
     "enabled": true,
-    "start": "13:00",
+    "start": "18:00",
     "title": "RING GAME",
-    "description": "リングゲームもOPENから参加者募集中🔥"
+    "description": "リングゲームは毎日OPENから参加者募集中🔥"
   },
   "events": [
     {
-      "id": "event-1330",
-      "time": "13:30",
-      "type": "free",
-      "title": "フリーロール 🕑",
-      "heroTitle": "FREE ROLL",
-      "theme": "blue",
-      "tags": [
-        "1 DRINK"
-      ],
-      "description": "詳細は公式Xで確認してください。",
-      "facts": [
-        {
-          "label": "ENTRY",
-          "value": "¥0"
-        },
-        {
-          "label": "施設利用料",
-          "value": "500円"
-        }
-      ],
-      "link": {
-        "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2131947223806013503"
-      }
-    },
-    {
-      "id": "event-1530",
-      "time": "15:30",
+      "id": "12-20-1800",
+      "time": "18:00",
       "type": "event",
-      "title": "超クレイジーパイナップル 🕠",
-      "heroTitle": "超クレイジーパイナップル 🕠",
+      "title": "ランキング最強決定戦 12/20(日)",
+      "heroTitle": "ランキング最強決定戦 12/20(日)",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
-      "facts": [
-        {
-          "label": "ENTRY",
-          "value": "¥4,000"
-        },
-        {
-          "label": "STARTING STACK",
-          "value": "40,000pt"
-        }
-      ],
+      "facts": [],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2131947223806013503"
+        "url": "https://x.com/ChonmageNiigata/status/2132029445339074855"
       }
     },
     {
-      "id": "event-2000",
-      "time": "20:00",
+      "id": "12-16-mix-game-makai-1910",
+      "time": "19:10",
       "type": "tournament",
-      "title": "ふるまちトーナメントターボ 🕠",
-      "heroTitle": "ふるまちトーナメントターボ 🕠",
+      "title": "12/16(水) 〜 MIX GAMEトナメ -MAKAI",
+      "heroTitle": "12/16(水) 〜 MIX GAMEトナメ -",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
-      "facts": [
-        {
-          "label": "ENTRY",
-          "value": "¥1,500"
-        },
-        {
-          "label": "STARTING STACK",
-          "value": "15,000pt"
-        }
-      ],
+      "facts": [],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2131947223806013503"
-      },
-      "isMain": true
+        "url": "https://x.com/ChonmageNiigata/status/2132029445339074855"
+      }
+    },
+    {
+      "id": "2-7-triple-draw-badugi-12-17-1910",
+      "time": "19:10",
+      "type": "event",
+      "title": "2-7 Triple Draw &Badugi 12/17(木)",
+      "heroTitle": "2-7 Triple Draw &Badugi ",
+      "theme": "orange",
+      "tags": [],
+      "description": "詳細は公式Xで確認してください。",
+      "facts": [],
+      "link": {
+        "label": "最新情報 ↗",
+        "url": "https://x.com/ChonmageNiigata/status/2132029445339074855"
+      }
     }
   ],
   "close": "23:30"
