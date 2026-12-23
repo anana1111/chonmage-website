@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2135269114348195863",
-  "updatedAt": "2026-12-22T17:57:28+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2135631502553784445",
+  "updatedAt": "2026-12-23T17:50:03+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2135269114348195863",
+    "url": "https://x.com/ChonmageNiigata/status/2135631502553784445",
     "mode": "auto"
   },
   "open": "17:00",
@@ -23,23 +23,53 @@
   },
   "events": [
     {
-      "id": "20-10-1800",
+      "id": "event-1800",
       "time": "18:00",
+      "type": "free",
+      "title": "フリーロール 🕑",
+      "heroTitle": "FREE ROLL",
+      "theme": "blue",
+      "tags": [
+        "1 DRINK"
+      ],
+      "description": "詳細は公式Xで確認してください。",
+      "facts": [
+        {
+          "label": "ENTRY",
+          "value": "¥0"
+        },
+        {
+          "label": "施設利用料",
+          "value": "500円"
+        }
+      ],
+      "link": {
+        "label": "最新情報 ↗",
+        "url": "https://x.com/ChonmageNiigata/status/2135631502553784445"
+      }
+    },
+    {
+      "id": "event-1910",
+      "time": "19:10",
       "type": "event",
-      "title": "レイト20:10",
-      "heroTitle": "レイト20:10",
+      "title": "クレイジーパイナップル 🕠",
+      "heroTitle": "クレイジーパイナップル 🕠",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
       "facts": [
         {
+          "label": "ENTRY",
+          "value": "¥3,000"
+        },
+        {
           "label": "STARTING STACK",
-          "value": "20,000pt"
+          "value": "30,000pt"
         }
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2135269114348195863"
+        "url": "https://x.com/ChonmageNiigata/status/2135631502553784445"
       }
     }
   ],
