@@ -2,11 +2,11 @@
   "version": 2,
   "date": "2026-12-26",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2136454416119087545",
-  "updatedAt": "2026-12-26T05:30:14+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2136658269653569586",
+  "updatedAt": "2026-12-26T14:43:15+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2136454416119087545",
+    "url": "https://x.com/ChonmageNiigata/status/2136658269653569586",
     "mode": "auto"
   },
   "open": "13:00",
@@ -19,32 +19,50 @@
     "enabled": true,
     "start": "13:00",
     "title": "RING GAME",
-    "description": "♠️ リングゲームはOPENから開催！"
+    "description": "リングゲームもOPENから参加者募集中🔥"
   },
   "events": [
     {
-      "id": "start-1700",
-      "time": "17:00",
-      "type": "event",
-      "title": "START",
-      "heroTitle": "START",
-      "theme": "orange",
-      "tags": [],
+      "id": "event-1330",
+      "time": "13:30",
+      "type": "free",
+      "title": "フリーロール 🕑",
+      "heroTitle": "FREE ROLL",
+      "theme": "blue",
+      "tags": [
+        "1 DRINK"
+      ],
       "description": "詳細は公式Xで確認してください。",
       "facts": [
         {
           "label": "ENTRY",
-          "value": "¥4,000"
+          "value": "¥0"
         },
         {
-          "label": "最終受付",
-          "value": "20:00"
+          "label": "施設利用料",
+          "value": "500円"
         }
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2136454416119087545"
+        "url": "https://x.com/ChonmageNiigata/status/2136658269653569586"
       }
+    },
+    {
+      "id": "event-1700",
+      "time": "17:00",
+      "type": "tournament",
+      "title": "年末特別トーナメント 🕐",
+      "heroTitle": "年末特別トーナメント 🕐",
+      "theme": "orange",
+      "tags": [],
+      "description": "詳細は公式Xで確認してください。",
+      "facts": [],
+      "link": {
+        "label": "最新情報 ↗",
+        "url": "https://x.com/ChonmageNiigata/status/2136658269653569586"
+      },
+      "isMain": true
     }
   ],
   "close": "23:30"
