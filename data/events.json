@@ -1,51 +1,46 @@
 {
   "version": 2,
-  "date": "2026-12-28",
+  "date": "2027-01-02",
   "latestXUrl": "https://x.com/ChonmageNiigata",
-  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2137398138902393165",
-  "updatedAt": "2026-12-28T18:51:16+09:00",
+  "schedulePostUrl": "https://x.com/ChonmageNiigata/status/2139007211435430230",
+  "updatedAt": "2027-01-02T03:14:58+09:00",
   "source": {
     "type": "x",
-    "url": "https://x.com/ChonmageNiigata/status/2137398138902393165",
+    "url": "https://x.com/ChonmageNiigata/status/2139007211435430230",
     "mode": "auto"
   },
-  "open": "15:00",
+  "open": "14:00",
   "status": "open",
   "summary": [
     "本日の開催情報です。",
     "当日の変更は公式Xでお知らせします。"
   ],
   "ringGame": {
-    "enabled": true,
-    "start": "15:00",
+    "enabled": false,
+    "start": "14:00",
     "title": "RING GAME",
-    "description": "リングゲームもOPENから参加者募集中🔥"
+    "description": "公式Xで確認"
   },
   "events": [
     {
-      "id": "event-1930",
-      "time": "19:30",
-      "type": "tournament",
-      "title": "ふるまちトーナメント 🕠",
-      "heroTitle": "ふるまちトーナメント 🕠",
+      "id": "start-1400",
+      "time": "14:00",
+      "type": "event",
+      "title": "START",
+      "heroTitle": "START",
       "theme": "orange",
       "tags": [],
       "description": "詳細は公式Xで確認してください。",
       "facts": [
         {
           "label": "ENTRY",
-          "value": "¥2,500"
-        },
-        {
-          "label": "STARTING STACK",
-          "value": "25,000pt"
+          "value": "4,000円"
         }
       ],
       "link": {
         "label": "最新情報 ↗",
-        "url": "https://x.com/ChonmageNiigata/status/2137398138902393165"
-      },
-      "isMain": true
+        "url": "https://x.com/ChonmageNiigata/status/2139007211435430230"
+      }
     }
   ],
   "close": "23:30"
